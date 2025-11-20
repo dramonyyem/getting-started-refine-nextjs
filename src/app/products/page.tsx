@@ -14,12 +14,16 @@ export default function ProductsListPage() {
     },
   });
 
+  const alertID = (id: string) => {
+    alert(id);
+  }
+
 
   return (
     <List>
       <Table {...tableProps} rowKey="id">
         <Table.Column dataIndex="id" title={"ID"} />
-        <Table.Column dataIndex="name" title={"name"} />
+        <Table.Column dataIndex="title" title={"title"} />
         <Table.Column
           title={"Actions"}
           dataIndex="actions"
@@ -28,6 +32,7 @@ export default function ProductsListPage() {
               <EditButton hideText size="small" recordItemId={record.id} />
               <ShowButton hideText size="small" recordItemId={record.id} />
               <DeleteButton hideText size="small" recordItemId={record.id} />
+              <button onClick={() => alertID(String(record.id))}>check</button>
             </Space>
           )}
         />

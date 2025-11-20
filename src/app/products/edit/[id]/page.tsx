@@ -21,6 +21,28 @@ export default function ProductEdit() {
         >
           <Input />
         </Form.Item>
+        <Form.Item
+          label={"Price"}
+          name={["price"]}
+          rules={[
+            {
+              required: true,
+            },
+          ]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label={"Category"}
+          name={["category"]}
+          rules={[
+            {
+              required: true,
+            },
+          ]}
+        >
+          <Input />
+        </Form.Item>
       </Form>
     </Edit>
   );
