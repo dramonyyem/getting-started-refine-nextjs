@@ -1,7 +1,7 @@
 "use client";
 
 import { Edit, useForm } from "@refinedev/antd";
-import { Form, Input } from "antd";
+import { Form, Input, InputNumber } from "antd";
 import React from "react";
 
 export default function ProductEdit() {
@@ -41,7 +41,7 @@ export default function ProductEdit() {
             },
           ]}
         >
-          <Input />
+          <InputNumber />
         </Form.Item>
       </Form>
     </Edit>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Create, useForm } from "@refinedev/antd";
-import { Form, Input } from "antd";
+import { Form, Input, InputNumber } from "antd";
 import React from "react";
 
 export default function ProductsCreate() {
@@ -33,7 +33,7 @@ export default function ProductsCreate() {
             },
           ]}
         >
-          <Input />
+          <InputNumber style={{ width: "100%" }} />
         </Form.Item>
         <Form.Item
           label={"Category"}

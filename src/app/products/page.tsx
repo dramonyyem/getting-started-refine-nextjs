@@ -21,18 +21,17 @@ export default function ProductsListPage() {
 
   return (
     <List>
-      <Table {...tableProps} rowKey="id">
-        <Table.Column dataIndex="id" title={"ID"} />
+      <Table {...tableProps} rowKey="_id">
+        <Table.Column dataIndex="_id" title={"ID"} />
         <Table.Column dataIndex="title" title={"title"} />
         <Table.Column
           title={"Actions"}
           dataIndex="actions"
           render={(_, record: BaseRecord) => (
             <Space>
-              <EditButton hideText size="small" recordItemId={record.id} />
-              <ShowButton hideText size="small" recordItemId={record.id} />
-              <DeleteButton hideText size="small" recordItemId={record.id} />
-              <button onClick={() => alertID(String(record.id))}>check</button>
+              <EditButton hideText size="small" recordItemId={record._id} />
+              <ShowButton hideText size="small" recordItemId={record._id} />
+              <DeleteButton hideText size="small" recordItemId={record._id} />
             </Space>
           )}
         />

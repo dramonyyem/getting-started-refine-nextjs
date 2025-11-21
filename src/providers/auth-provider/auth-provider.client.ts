@@ -19,31 +19,57 @@ const mockUsers = [
 ];
 
 export const authProviderClient: AuthProvider = {
-  login: async ({ email, username, password, remember }) => {
-    // Suppose we actually send a request to the back end here.
-    const user = mockUsers[0];
+  login: async ({ email, password, remember }) => {
+    try {
+      // Send login request to your backend API
+      const res = await fetch("/api/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (user) {
-      Cookies.set("auth", JSON.stringify(user), {
-        expires: 30, // 30 days
+      const data = await res.json();
+      if (!res.ok) {
+        // Login failed
+        return {
+          success: false,
+          error: {
+            name: "LoginError",
+            message: data.error || "Invalid credentials",
+          },
+        };
+      }
+
+      // Save user info and tokens in cookies
+      Cookies.set("auth", JSON.stringify(data.user), {
+        expires: remember ? 30 : 1, // 30 days if "remember", otherwise 1 day
         path: "/",
       });
+
+      Cookies.set("accessToken", data.accessToken, {
+        expires: remember ? 30 : 1,
+        path: "/",
+      });
+
+      Cookies.set("refreshToken", data.refreshToken, {
+        expires: remember ? 30 : 1,
+        path: "/",
+      });
+
+      // Return success for Refine
+      return { success: true, redirectTo: "/" };
+    } catch (error) {
+      // Network or unexpected error
       return {
-        success: true,
-        redirectTo: "/",
+        success: false,
+        error: { name: "LoginError", message: "Login failed" },
       };
     }
-
-    return {
-      success: false,
-      error: {
-        name: "LoginError",
-        message: "Invalid username or password",
-      },
-    };
   },
   logout: async () => {
     Cookies.remove("auth", { path: "/" });
+    Cookies.remove("accessToken", { path: "/" });
+    Cookies.remove("refreshToken", { path: "/" });
     return {
       success: true,
       redirectTo: "/login",
